@@ -1,0 +1,20 @@
+# Copier vers .dev.vars (jamais commité) : cp .dev.vars.example .dev.vars
+# Développement local uniquement. En production, utiliser `wrangler secret put NOM`.
+
+# Utilisateur fictif local (refusé si APP_ENV != development ou hors localhost ; erreur 500 en production).
+APP_ENV=development
+DEV_AUTH=true
+
+# Clé HMAC des exclusions (obligatoire en production). Générer : openssl rand -hex 32
+# Vide en local : une clé de développement fixe est utilisée et signalée.
+SUPPRESSION_HMAC_SECRET=
+
+# Cloudflare Access (production) : domaine d'équipe et AUD de l'application, liste d'administrateurs.
+CLOUDFLARE_ACCESS_TEAM_DOMAIN=
+CLOUDFLARE_ACCESS_AUD=
+ADMIN_ALLOWLIST=
+
+# Adaptateurs payants : DÉSACTIVÉS tant que vides ET non approuvés dans Paramètres.
+BRAVE_SEARCH_API_KEY=
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=

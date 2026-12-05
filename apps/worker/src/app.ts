@@ -65,7 +65,9 @@ export function createApp(deps: Deps = {}) {
 
   app.all("*", async (c) => {
     if (!c.env.ASSETS) return c.text("Interface non construite : exécuter npm run build:web.", 404);
-    return c.env.ASSETS.fetch(c.req.raw);
+    // Réponse recopiée : les entêtes de sécurité (CSP, etc.) s'appliquent aussi à l'interface.
+    const res = await c.env.ASSETS.fetch(c.req.raw);
+    return new Response(res.body, res);
   });
   return app;
 }

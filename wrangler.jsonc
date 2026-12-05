@@ -17,7 +17,7 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     // L'API passe toujours par le Worker (auth), avant le fallback SPA.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   "d1_databases": [
     {

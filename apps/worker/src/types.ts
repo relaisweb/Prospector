@@ -19,6 +19,8 @@ export interface Deps {
   searchFetch?: (req: Request) => Promise<Response>;
   /** Délai des appels de recherche (10 s par défaut). */
   searchTimeoutMs?: number;
+  /** Audits servis par des pages fixtures (seed démo) : marqués is_fixture. */
+  auditIsFixture?: boolean;
   now?: () => Date;
   /** Attente entre requêtes (désactivable en test). */
   sleep?: (ms: number) => Promise<void>;

@@ -392,7 +392,14 @@ async function processAuditItem(db: Db, env: Env, deps: Deps, settings: Settings
   if (busy) return { kind: "RETRY", code: "DOMAIN_BUSY", detail: "Audit déjà en cours pour ce domaine.", retryAfterSeconds: 60 };
   const auditId = newId("aud");
   const started = nowIso();
-  await db.run("INSERT INTO audits (id, company_id, domain_id, method, status, started_at, version) VALUES (?, ?, ?, 'http-html-v1', 'RUNNING', ?, 1)", auditId, item.company_id, domain.id, started);
+  await db.run(
+    "INSERT INTO audits (id, company_id, domain_id, method, status, started_at, version, is_fixture) VALUES (?, ?, ?, 'http-html-v1', 'RUNNING', ?, 1, ?)",
+    auditId,
+    item.company_id,
+    domain.id,
+    started,
+    deps.auditIsFixture ? 1 : 0,
+  );
   const run = await runHttpAudit(domain.normalized_url, deps);
   const ended = nowIso();
   const expires = addDays(ended, settings.retention.auditDays);

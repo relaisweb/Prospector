@@ -19,7 +19,7 @@
     "build": "npm run build:web && wrangler deploy --dry-run --outdir dist-worker",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:reset:local": "node scripts/reset-local-db.mjs",
-    "seed": "node scripts/seed/seed.mjs",
+    "seed": "tsx scripts/seed/seed.ts",
     "import:rbq": "tsx scripts/import-rbq/cli.ts",
     "fixtures:rbq": "tsx scripts/import-rbq/make-fixture.ts",
     "backup": "node scripts/export-backup/backup.mjs",

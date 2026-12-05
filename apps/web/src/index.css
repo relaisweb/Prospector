@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nuit-900: #0b1f3a;
+  --color-nuit-800: #12305a;
+  --color-nuit-700: #1b4380;
+  --color-accent-600: #1d5fd1;
+  --color-accent-700: #164ba8;
+}
+
+:focus-visible {
+  outline: 3px solid #1d5fd1;
+  outline-offset: 2px;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Le focus programmatique du contenu (après navigation) n'affiche pas de cadre. */
+#contenu:focus {
+  outline: none;
+}
