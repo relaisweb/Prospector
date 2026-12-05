@@ -75,8 +75,13 @@ npm run import:rbq -- apply fichier.csv --map … --snapshot PARTIAL --source-da
 #   relancer la même commande reprend au dernier lot validé ; --new-run force un nouvel import
 ```
 
-Exemple sur la fixture synthétique : `npm run import:rbq -- apply tests/fixtures/rbq-synthetique-100.csv --demo --snapshot PARTIAL $(cat tests/fixtures/rbq-synthetique.map)`
-(le fichier `.map` contient les `--map` correspondant aux en-têtes hypothétiques). L'aperçu de correspondance est aussi
+Exemple sur la fixture synthétique (le fichier `.map` contient les `--map` des en-têtes hypothétiques ; `xargs` respecte leurs guillemets) :
+
+```bash
+xargs -a tests/fixtures/rbq-synthetique.map npm run import:rbq -- dry-run tests/fixtures/rbq-synthetique-100.csv
+```
+
+L'aperçu de correspondance est aussi
 disponible dans l'interface (`/imports`, lecture locale du fichier, sans téléversement).
 
 Import réel : seulement après vérification de la licence de réutilisation et approbation de la source
