@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-worker/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.local
+.env
+.env.*
+backups/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
+tmp/

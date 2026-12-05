@@ -1,0 +1,7 @@
+{
+  "name": "@rwp/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": { "@rwp/shared": "*", "hono": "4.13.23", "zod": "4.6.7" }
+}
