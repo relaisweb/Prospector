@@ -70,10 +70,14 @@ export function Layout() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  // Focus sur le contenu après navigation (lecteurs d'écran).
+  // Focus sur le contenu après une navigation (pas au premier chargement : le lien d'évitement reste premier).
+  const firstPath = useRef(loc.pathname);
   useEffect(() => {
     setOpen(false);
-    mainRef.current?.focus({ preventScroll: true });
+    if (loc.pathname !== firstPath.current) {
+      firstPath.current = "";
+      mainRef.current?.focus({ preventScroll: true });
+    }
   }, [loc.pathname]);
   const user = me.data?.data;
   return (

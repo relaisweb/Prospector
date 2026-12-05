@@ -16,7 +16,8 @@
     "directory": "apps/web/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    // L'API passe toujours par le Worker (auth), avant le fallback SPA.
+    // Toutes les requêtes passent par le Worker : authentification de l'API
+    // et entêtes de sécurité (CSP, HSTS…) appliqués aussi à l'interface.
     "run_worker_first": true
   },
   "d1_databases": [
@@ -34,7 +35,8 @@
   // Cron facultatif, désactivé au départ (§2) :
   // "triggers": { "crons": ["17 * * * *"] },
   "vars": {
-    "APP_ENV": "development",
+    // Défaut prudent : production. Le développement local passe par .dev.vars (APP_ENV=development).
+    "APP_ENV": "production",
     "TIMEZONE": "America/Toronto",
     "DEFAULT_CURRENCY": "CAD",
     "SEARCH_PROVIDER": "manual",

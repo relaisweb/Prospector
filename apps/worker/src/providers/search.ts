@@ -101,7 +101,7 @@ export const braveProvider: SearchProvider = {
 export const SEARCH_PROVIDERS = { manual: manualProvider, mock: mockProvider, brave: braveProvider } as const;
 export type SearchProviderName = keyof typeof SEARCH_PROVIDERS;
 
-export function selectSearchProvider(env: Env, s: Settings): SearchProvider {
+export function selectSearchProvider(env: Env, _s: Settings): SearchProvider {
   const name = (env.SEARCH_PROVIDER ?? "manual") as SearchProviderName;
   return SEARCH_PROVIDERS[name] ?? manualProvider;
 }

@@ -10,7 +10,7 @@ export function normalizeText(value: string | null | undefined): string {
   return value
     .normalize("NFC")
     .replace(/[\u0000-\u001f\u007f]/g, " ")
-    .replace(/[  -​  　]/g, " ")
+    .replace(/[\u00A0\u2000-\u200B\u202F\u205F\u3000]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -58,7 +58,7 @@ export function companyNameKey(value: string | null | undefined): string {
 export function normalizeRbq(value: string | null | undefined): string | null {
   const raw = normalizeText(value);
   if (!raw) return null;
-  if (!/^[\d\s.\-]+$/.test(raw)) return null;
+  if (!/^[\d\s.-]+$/.test(raw)) return null;
   const digits = raw.replace(/\D/g, "");
   if (digits.length < 8 || digits.length > 12) return null;
   return digits;
@@ -68,7 +68,7 @@ export function normalizeRbq(value: string | null | undefined): string | null {
 export function normalizeNeq(value: string | null | undefined): string | null {
   const raw = normalizeText(value);
   if (!raw) return null;
-  if (!/^[\d\s\-]+$/.test(raw)) return null;
+  if (!/^[\d\s-]+$/.test(raw)) return null;
   const digits = raw.replace(/\D/g, "");
   return digits.length === 10 ? digits : null;
 }
@@ -101,7 +101,7 @@ export function formatPhone(e164: string | null | undefined): string {
 /** Courriel générique : minuscules, validation simple. Ne devine jamais un courriel. */
 export function normalizeEmail(value: string | null | undefined): string | null {
   const raw = normalizeText(value).toLowerCase();
-  if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(raw)) return null;
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(raw)) return null;
   return raw;
 }
 

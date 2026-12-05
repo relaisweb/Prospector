@@ -86,15 +86,19 @@ reportsRoutes.get("/daily", async (c) => {
        AND COALESCE(c.score_current, 0) >= ?
        AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE s.company_id = c.id AND s.active = 1 AND s.channel = 'ALL')
        AND NOT EXISTS (SELECT 1 FROM opportunities o WHERE o.company_id = c.id AND o.stage NOT IN ('NEW','TO_REVIEW','READY'))
+       AND NOT EXISTS (SELECT 1 FROM review_items r WHERE r.company_id = c.id AND r.status = 'OPEN' AND r.kind IN ('ID_CONFLICT','HOMONYM','MANUAL_DUPLICATE'))
+       -- Condition nécessaire (non suffisante) d'un canal autorisé : contact professionnel vérifié et actif.
+       AND EXISTS (SELECT 1 FROM contacts ct WHERE ct.company_id = c.id AND ct.business_verified = 1 AND ct.status = 'ACTIVE' AND ct.type IN ('PHONE','EMAIL'))
      ORDER BY c.score_current DESC, c.id LIMIT ?`,
     settings.daily.minScore,
     size * 3,
   );
   const queue: unknown[] = [];
-  for (const cand of candidates) {
+  // Contrôle complet (mêmes règles que la fiche), évalué en parallèle ; l'ordre du score est conservé.
+  const checks = await Promise.all(candidates.map((cand) => queueEligibility(db, settings, cand.id)));
+  for (const [i, cand] of candidates.entries()) {
     if (queue.length >= size) break;
-    const el = await queueEligibility(db, settings, cand.id);
-    if (!el.eligible) continue;
+    if (!checks[i]!.eligible) continue;
     const [company, phone, site, score, findings] = await Promise.all([
       db.first<Record<string, unknown>>("SELECT id, legal_name, trade_name, municipality, region, primary_trade, web_status, web_status_validated, web_confidence, web_confidence_reason, web_checked_at, score_current, priority, evidence_coverage, is_demo FROM companies WHERE id = ?", cand.id),
       db.first<{ value_normalized: string }>("SELECT value_normalized FROM contacts WHERE company_id = ? AND type = 'PHONE' AND business_verified = 1 AND status = 'ACTIVE' LIMIT 1", cand.id),

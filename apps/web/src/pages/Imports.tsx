@@ -38,7 +38,7 @@ function LocalPreview() {
     if (!f) return;
     const buf = new Uint8Array(await f.slice(0, 65_536).arrayBuffer());
     const encoding = detectEncoding(buf);
-    const text = new TextDecoder(encoding).decode(buf).replace(/^﻿/, "");
+    const text = new TextDecoder(encoding).decode(buf).replace(/^\uFEFF/, "");
     const lines = text.split(/\r?\n/);
     const delimiter = detectDelimiter(lines[0] ?? "");
     const headers = splitHeader(lines[0] ?? "", delimiter);

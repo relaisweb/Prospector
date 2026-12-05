@@ -12,7 +12,7 @@ export function sanitizeCsvCell(value: unknown): string {
 export function toCsv(headers: string[], rows: unknown[][]): string {
   const lines = [headers.map(sanitizeCsvCell).join(",")];
   for (const r of rows) lines.push(r.map(sanitizeCsvCell).join(","));
-  return `﻿${lines.join("\r\n")}\r\n`;
+  return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
 
 /** JSON canonique (clés triées) : somme de contrôle identique côté CLI et serveur. */

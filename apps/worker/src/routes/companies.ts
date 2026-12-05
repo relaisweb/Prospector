@@ -52,7 +52,7 @@ companiesRoutes.get("/companies", async (c) => {
   if (q.q) {
     const digits = q.q.replace(/\D/g, "");
     const like = `%${escapeLike(searchKey(q.q))}%`;
-    if (digits.length >= 4 && /^[\d\s\-]+$/.test(q.q)) {
+    if (digits.length >= 4 && /^[\d\s-]+$/.test(q.q)) {
       where.push("EXISTS (SELECT 1 FROM external_ids e WHERE e.company_id = c.id AND e.value_normalized LIKE ? ESCAPE '\\')");
       params.push(`${escapeLike(digits)}%`);
     } else {

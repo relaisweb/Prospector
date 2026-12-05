@@ -56,7 +56,7 @@ const ALIASES = Object.fromEntries(
 const EXCLUDED_HEADER_RE = /(adresse|address|rue|telephone|tel|phone|courriel|email|cellulaire|fax|telecopieur|repondant|prenom|nom du dirigeant|personne|contact)/;
 
 export function normalizeHeader(h: string): string {
-  return searchKey(h.replace(/^﻿/, ""));
+  return searchKey(h.replace(/^\uFEFF/, ""));
 }
 
 export interface MappingSuggestion {

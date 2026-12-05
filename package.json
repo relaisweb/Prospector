@@ -14,22 +14,22 @@
   },
   "scripts": {
     "dev": "npm run build:web && wrangler dev --local --ip 127.0.0.1 --port 8787",
-    "dev:hot": "node scripts/dev-hot.mjs",
+    "dev:hot": "tsx scripts/dev-hot.ts",
     "build:web": "npm run build -w apps/web",
     "build": "npm run build:web && wrangler deploy --dry-run --outdir dist-worker",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:reset:local": "node scripts/reset-local-db.mjs",
+    "db:reset:local": "tsx scripts/reset-local-db.ts",
     "seed": "tsx scripts/seed/seed.ts",
     "import:rbq": "tsx scripts/import-rbq/cli.ts",
     "fixtures:rbq": "tsx scripts/import-rbq/make-fixture.ts",
-    "backup": "node scripts/export-backup/backup.mjs",
-    "backup:test": "node scripts/export-backup/restore-test.mjs",
+    "backup": "tsx scripts/export-backup/backup.ts",
+    "backup:test": "tsx scripts/export-backup/restore-test.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p packages/shared && tsc -p apps/worker && tsc -p apps/web && tsc -p tsconfig.scripts.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
-    "perf": "vitest run tests/integration/perf.test.ts --testTimeout=600000"
+    "perf": "PERF=1 vitest run tests/integration/perf.test.ts --testTimeout=600000"
   },
   "devDependencies": {
     "typescript": "6.0.3",

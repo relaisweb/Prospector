@@ -45,14 +45,14 @@ export async function inspectFile(path: string, opts: { encoding?: "utf-8" | "wi
   await fh.close();
   const encoding = opts.encoding ?? detectEncoding(new Uint8Array(buf));
   const text = new TextDecoder(encoding).decode(buf);
-  const firstLine = text.replace(/^﻿/, "").split(/\r?\n/)[0] ?? "";
+  const firstLine = text.replace(/^\uFEFF/, "").split(/\r?\n/)[0] ?? "";
   const delimiter = (opts.delimiter as FileInfo["delimiter"]) ?? detectDelimiter(firstLine);
   let headers: string[] = [];
   for await (const row of rows(path, encoding, delimiter, 1)) {
     headers = row;
     break;
   }
-  return { bytes: s.size, sha256: await sha256File(path), encoding, delimiter, headers: headers.map((h) => h.replace(/^﻿/, "").trim()) };
+  return { bytes: s.size, sha256: await sha256File(path), encoding, delimiter, headers: headers.map((h) => h.replace(/^\uFEFF/, "").trim()) };
 }
 
 function decoderStream(encoding: string): Transform {
@@ -120,7 +120,7 @@ export async function* buildBatches(path: string, info: FileInfo, mapping: Mappi
   for await (const raw of rows(path, info.encoding, info.delimiter)) {
     rowNumber += 1;
     if (!header) {
-      header = raw.map((h) => h.replace(/^﻿/, "").trim());
+      header = raw.map((h) => h.replace(/^\uFEFF/, "").trim());
       continue;
     }
     const obj: Record<string, string> = Object.create(null);

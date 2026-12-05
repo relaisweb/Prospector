@@ -1,0 +1,1 @@
+--map "rbq_number=Numéro de licence" --map "legal_name=Nom de l'intervenant" --map "neq=NEQ" --map "trade_name=Nom commercial" --map "municipality=Municipalité" --map "region=Région administrative" --map "postal_code=Code postal" --map "categories=Sous-catégories" --map "status=Statut" --map "source_date=Date de mise à jour"

@@ -21,7 +21,7 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 const optText = (max: number) => z.string().trim().max(max).optional().nullable();
 const isoDateTime = z.string().datetime({ offset: true });
 const cents = z.number().int().min(0).max(100_000_000);
-const id = z.string().min(1).max(64).regex(/^[A-Za-z0-9_\-]+$/);
+const id = z.string().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/);
 
 export const PaginationQuery = z.object({
   cursor: z.string().max(200).optional(),

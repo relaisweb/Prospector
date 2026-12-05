@@ -8,7 +8,7 @@ export function formatCents(cents: number | null | undefined): string {
 
 /** "1 500,50" / "1500.5" / "1500" → 150050. Retourne null si invalide. */
 export function parseDollarsToCents(input: string): number | null {
-  const s = input.replace(/\s| | |\$|CAD/gi, "").replace(",", ".");
+  const s = input.replace(/\s|\u00A0|\u202F|\$|CAD/gi, "").replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
   const [whole, frac = ""] = s.split(".");
   return Number(whole) * 100 + Number(frac.padEnd(2, "0"));

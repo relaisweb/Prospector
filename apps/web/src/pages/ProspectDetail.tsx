@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { get, send } from "../api";
 import { ActivityForm, CHANNEL_LABEL } from "../components/ActivityForm";
 import { useMe } from "../components/Layout";
-import { Badge, Button, Card, Checkbox, DateTime, DemoBadge, Dialog, Empty, ErrorBox, Loading, Notice, PageTitle, PriorityBadge, Select, StageBadge, TextArea, TextInput, WebStatusBadge, cx, safeHref } from "../components/ui";
+import { Badge, Button, Card, Checkbox, DateTime, DemoBadge, Dialog, Empty, ErrorBox, Loading, Notice, PageTitle, PriorityBadge, Select, TextArea, TextInput, WebStatusBadge, cx, safeHref } from "../components/ui";
 import { NewTaskForm, TaskRowActions } from "./Tasks";
 import { OpportunityPanel } from "./Pipeline";
 
@@ -710,33 +710,36 @@ function Crm({ d }: { d: Detail }) {
   const [logOpen, setLogOpen] = useState(false);
   const [taskOpen, setTaskOpen] = useState(false);
   const open = d.opportunities.find((o) => o.stage !== "WON" && o.stage !== "LOST");
+  // Opportunité affichée : l'active, sinon la plus récente (ex. gagnée ou perdue).
+  const current = open ?? d.opportunities[0];
+  const history = d.opportunities.filter((o) => o !== current);
   const create = useMutation({ mutationFn: () => send("POST", "/opportunities", { companyId: c.id }), onSuccess: inval });
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Card title="Opportunité" className="lg:col-span-2">
-        {open ? (
-          <OpportunityPanel opp={{ ...open, legal_name: c.legal_name, trade_name: c.trade_name, is_demo: c.is_demo }} />
+        {current ? (
+          <OpportunityPanel opp={{ ...current, legal_name: c.legal_name, trade_name: c.trade_name, is_demo: c.is_demo }} />
         ) : (
+          <Empty>Aucune opportunité.</Empty>
+        )}
+        {!open && (
           <>
-            <Empty>Aucune opportunité active.</Empty>
             <ErrorBox error={create.error} />
-            <Button className="mt-2" variant="primary" onClick={() => create.mutate()} busy={create.isPending}>
-              Créer une opportunité
+            <Button className="mt-3" variant="primary" onClick={() => create.mutate()} busy={create.isPending}>
+              Créer une nouvelle opportunité
             </Button>
           </>
         )}
-        {d.opportunities.filter((o) => o !== open).length > 0 && (
+        {history.length > 0 && (
           <details className="mt-3 text-sm">
-            <summary className="cursor-pointer">Opportunités historiques</summary>
+            <summary className="cursor-pointer">Opportunités historiques ({history.length})</summary>
             <ul>
-              {d.opportunities
-                .filter((o) => o !== open)
-                .map((o) => (
-                  <li key={o.id} className="mt-2">
-                    <StageBadge stage={o.stage} /> créée <DateTime iso={o.created_at} /> {o.loss_reason && `· motif : ${o.loss_reason}`}
-                    <OpportunityPanel opp={{ ...o, legal_name: c.legal_name, trade_name: c.trade_name, is_demo: c.is_demo }} compact />
-                  </li>
-                ))}
+              {history.map((o) => (
+                <li key={o.id} className="mt-2">
+                  créée <DateTime iso={o.created_at} /> {o.loss_reason && `· motif : ${o.loss_reason}`}
+                  <OpportunityPanel opp={{ ...o, legal_name: c.legal_name, trade_name: c.trade_name, is_demo: c.is_demo }} compact />
+                </li>
+              ))}
             </ul>
           </details>
         )}
